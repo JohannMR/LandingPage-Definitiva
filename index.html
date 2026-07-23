@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>INTSHOT - Gestión de Inventario y Catálogo Inteligente</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- FontAwesome para iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Animaciones y Estilos Personalizados -->
+    <style>
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0px) rotate(0deg);
+            }
+
+            50% {
+                transform: translateY(-12px) rotate(0.5deg);
+            }
+        }
+
+        @keyframes float-delayed {
+
+            0%,
+            100% {
+                transform: translateY(0px) rotate(0deg);
+            }
+
+            50% {
+                transform: translateY(-8px) rotate(-0.5deg);
+            }
+        }
+
+        @keyframes pulse-slow {
+
+            0%,
+            100% {
+                opacity: 0.3;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: 0.6;
+                transform: scale(1.08);
+            }
+        }
+
+        @keyframes gradient-bg {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        @keyframes toast-in {
+            0% {
+                transform: translateY(100px);
+                opacity: 0;
+            }
+
+            100% {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .animate-float-delayed {
+            animation: float-delayed 7s ease-in-out 1s infinite;
+        }
+
+        .animate-pulse-slow {
+            animation: pulse-slow 8s ease-in-out infinite;
+        }
+
+        .animate-gradient {
+            background-size: 200% 200%;
+            animation: gradient-bg 6s ease infinite;
+        }
+
+        .animate-toast {
+            animation: toast-in 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        /* Estilos de fondo futuristas */
+        .bg-grid-pattern {
+            background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+            background-size: 32px 32px;
+        }
+
+        .glow-hover {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .glow-hover:hover {
+            box-shadow: 0 10px 30px -5px rgba(6, 182, 212, 0.25);
+            border-color: rgba(6, 182, 212, 0.5);
+        }
+    </style>
+</head>
+
+<body
+    class="bg-[#0b0f19] text-slate-100 font-sans antialiased selection:bg-cyan-500 selection:text-slate-950 relative overflow-x-hidden">
+
+    <!-- Header / Navbar -->
+    <header class="fixed w-full bg-[#0b0f19]/80 backdrop-blur-xl border-b border-slate-800/80 z-50 transition-all">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-3 cursor-pointer group">
+                <div
+                    class="bg-gradient-to-tr from-blue-600 to-cyan-400 text-white p-2.5 rounded-xl shadow-lg shadow-blue-500/20 group-hover:scale-105 group-hover:shadow-cyan-500/30 transition-all">
+                    <i class="fa-solid fa-boxes-stacked text-xl"></i>
+                </div>
+                <span class="text-2xl font-black tracking-tight text-white">INT<span
+                        class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-400">SHOT</span></span>
+            </div>
+
+            <nav class="hidden lg:flex space-x-8 font-medium text-slate-300 text-sm">
+                <a href="#caracteristicas" class="hover:text-cyan-400 transition-colors">Características</a>
+                <a href="#comparativa" class="hover:text-cyan-400 transition-colors">¿Por qué INTSHOT?</a>
+                <a href="#catalogo" class="hover:text-cyan-400 transition-colors">Catálogo Público</a>
+                <a href="#calculadora" class="hover:text-cyan-400 transition-colors">Calculadora</a>
+                <a href="#precios" class="hover:text-cyan-400 transition-colors">Planes</a>
+                <a href="#faq" class="hover:text-cyan-400 transition-colors">FAQ</a>
+            </nav>
+
+            <div class="flex items-center space-x-4">
+                <a href="#contacto"
+                    class="hidden sm:inline-block text-sm font-semibold text-slate-300 hover:text-white transition-colors">Iniciar
+                    Sesión</a>
+                <a href="#contacto"
+                    class="relative group overflow-hidden bg-gradient-to-r from-blue-600 to-cyan-500 text-white px-5 py-2.5 rounded-xl font-bold text-sm shadow-lg shadow-blue-500/25 transition-all duration-300 hover:scale-105 hover:shadow-cyan-500/40">
+                    <span class="relative z-10 flex items-center gap-2">Probar Demo <i
+                            class="fa-solid fa-bolt text-xs animate-bounce"></i></span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section UNIFICADO Y REDISEÑADO -->
+    <section class="relative pt-36 pb-24 overflow-hidden bg-grid-pattern">
+        <!-- Luces y Resplandores de Fondo -->
+        <div
+            class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[400px] bg-blue-600/20 rounded-full blur-[140px] pointer-events-none animate-pulse-slow">
+        </div>
+        <div
+            class="absolute top-20 right-5 w-[350px] h-[350px] bg-cyan-500/15 rounded-full blur-[110px] pointer-events-none">
+        </div>
+        <div
+            class="absolute bottom-10 left-10 w-[300px] h-[300px] bg-teal-500/10 rounded-full blur-[100px] pointer-events-none">
+        </div>
+
+        <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-12 gap-12 items-center relative z-10">
+            <!-- Columna Texto del Hero Rediseñado -->
+            <div class="space-y-8 lg:col-span-7">
+                
+                <div class="space-y-6">
+                    <p class="font-mono text-cyan-400 text-xs tracking-widest uppercase font-bold flex items-center gap-2">
+                        <span class="h-px w-8 bg-cyan-400"></span> INTSHOT ECOSYSTEM V2.5
+                    </p>
+
+                    <h1 class="text-4xl sm:text-6xl font-black text-white tracking-tight leading-none">
+                        Menos planillas. <br>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-teal-300">Más ventas reales.</span>
+                    </h1>
+
+                    <p class="text-slate-400 text-base sm:text-lg leading-relaxed max-w-xl">
+                        Conecta tu inventario físico con un catálogo web interactivo en tiempo real. Dile adiós a las revisiones manuales de stock y a las sobreventas.
+                    </p>
+                </div>
+
+                <!-- Simulador de URL estilo Terminal / Dominio Único -->
+                <div class="space-y-2 max-w-md">
+                    <label
+                        class="text-[11px] font-mono text-slate-400 uppercase tracking-wider flex items-center gap-2">
+                        <i class="fa-solid fa-terminal text-cyan-400"></i> Reserva tu catálogo personalizado:
+                    </label>
+                    <div class="relative group">
+                        <div
+                            class="absolute -inset-0.5 bg-gradient-to-r from-blue-500 via-cyan-400 to-teal-400 rounded-2xl blur opacity-30 group-hover:opacity-75 transition duration-500">
+                        </div>
+                        <div
+                            class="relative bg-slate-950/90 p-2 rounded-2xl border border-slate-800 backdrop-blur-xl flex items-center gap-2">
+                            <span
+                                class="text-xs font-mono text-cyan-500 pl-3 hidden sm:inline select-none">https://</span>
+                            <input type="text" id="shop-input" oninput="updateShopPreview()" placeholder="tu-tienda"
+                                class="bg-slate-900/90 text-cyan-300 font-mono text-xs sm:text-sm font-semibold px-3 py-2 rounded-xl border border-slate-800 focus:outline-none focus:border-cyan-500/80 flex-1 min-w-0 transition-colors placeholder:text-slate-600">
+                            <span
+                                class="text-xs font-mono text-slate-500 hidden sm:inline select-none">.intshot.app</span>
+                            <a href="#contacto"
+                                class="bg-gradient-to-r from-cyan-400 to-teal-400 hover:from-cyan-300 hover:to-teal-300 text-slate-950 font-black text-xs px-4 py-2.5 rounded-xl transition-all duration-300 shadow-md shadow-cyan-500/20 flex items-center gap-1.5 whitespace-nowrap active:scale-95">
+                                Reservar <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Botones Call to Action -->
+                <div class="flex flex-col sm:flex-row gap-4 pt-2">
+                    <a href="#contacto"
+                        class="relative group overflow-hidden bg-gradient-to-r from-blue-600 via-cyan-500 to-teal-400 text-white text-center px-8 py-4 rounded-xl font-bold transition-all duration-300 shadow-xl shadow-blue-500/25 hover:shadow-cyan-500/40 hover:-translate-y-0.5 flex items-center justify-center gap-2">
+                        <span class="relative z-10 flex items-center gap-2">Comenzar Gratis <i
+                                class="fa-solid fa-arrow-right text-sm group-hover:translate-x-1 transition-transform"></i></span>
+                    </a>
+                    <a href="#caracteristicas"
+                        class="bg-slate-900/80 border border-slate-700/80 hover:bg-slate-800/80 text-slate-200 text-center px-8 py-4 rounded-xl font-semibold transition-all hover:border-slate-500 backdrop-blur-md">
+                        Explorar Módulos
+                    </a>
+                </div>
+            </div>
+
+            <!-- Dashboard Mockup Flotante Interactivo -->
+            <div class="lg:col-span-5 relative animate-float">
+                <div
+                    class="absolute -inset-1 bg-gradient-to-r from-blue-600 via-cyan-400 to-teal-400 rounded-3xl blur-lg opacity-40 group-hover:opacity-100 transition duration-1000">
+                </div>
+
+                <div
+                    class="relative bg-slate-900/95 p-6 rounded-3xl border border-slate-700/80 shadow-2xl backdrop-blur-2xl space-y-4">
+                    <!-- Barra Superior estilo Mac -->
+                    <div class="flex items-center justify-between pb-4 border-b border-slate-800">
+                        <div class="flex space-x-2">
+                            <span
+                                class="w-3 h-3 bg-red-500/80 rounded-full inline-block shadow-sm shadow-red-500/50"></span>
+                            <span
+                                class="w-3 h-3 bg-yellow-500/80 rounded-full inline-block shadow-sm shadow-yellow-500/50"></span>
+                            <span
+                                class="w-3 h-3 bg-green-500/80 rounded-full inline-block shadow-sm shadow-green-500/50"></span>
+                        </div>
+                        <div
+                            class="text-[11px] text-slate-400 font-mono bg-slate-950 px-3 py-1 rounded-lg border border-slate-800 flex items-center gap-2 shadow-inner">
+                            <i class="fa-solid fa-lock text-emerald-400 text-[10px]"></i>
+                            <span id="preview-url" class="text-cyan-400 font-semibold">tu-tienda.intshot.app</span>
+                        </div>
+                    </div>
+
+                    <!-- Tarjetas Rápidas de Métricas -->
+                    <div class="grid grid-cols-3 gap-3">
+                        <div
+                            class="bg-slate-800/40 p-3.5 rounded-2xl border border-slate-700/40 hover:border-slate-600/60 transition-colors">
+                            <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Stock
+                                Total</span>
+                            <span class="text-xl font-black text-white">1,248 <span
+                                    class="text-[10px] font-normal text-slate-400">pzs</span></span>
+                        </div>
+                        <div
+                            class="bg-slate-800/40 p-3.5 rounded-2xl border border-slate-700/40 hover:border-slate-600/60 transition-colors">
+                            <span
+                                class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Proveedores</span>
+                            <span class="text-xl font-black text-white">14 <span
+                                    class="text-[10px] font-normal text-slate-400">activos</span></span>
+                        </div>
+                        <div
+                            class="bg-emerald-500/10 p-3.5 rounded-2xl border border-emerald-500/20 relative overflow-hidden">
+                            <span class="text-[10px] font-bold text-emerald-400 uppercase tracking-wider block">Órdenes
+                                Hoy</span>
+                            <span class="text-xl font-black text-emerald-400">+28</span>
+                            <span
+                                class="absolute right-2 top-2 h-2 w-2 rounded-full bg-emerald-400 animate-ping"></span>
+                        </div>
+                    </div>
+
+                    <!-- Progreso de Sincronización -->
+                    <div class="bg-slate-950/70 p-3.5 rounded-2xl border border-slate-800/80 space-y-2">
+                        <div class="flex justify-between items-center text-xs">
+                            <span class="text-slate-400 font-medium flex items-center gap-2">
+                                <i class="fa-solid fa-rotate text-cyan-400 animate-spin text-[11px]"></i> Sincronización
+                                Cloud
+                            </span>
+                            <span class="text-cyan-400 font-bold font-mono">99.8%</span>
+                        </div>
+                        <div
+                            class="w-full bg-slate-800 rounded-full h-2 overflow-hidden p-0.5 border border-slate-700/30">
+                            <div
+                                class="bg-gradient-to-r from-blue-500 via-cyan-400 to-teal-300 h-1.5 rounded-full w-[94%] transition-all duration-1000">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Lista Mini de Productos -->
+                    <div class="bg-slate-950/80 p-4 rounded-2xl border border-slate-800 space-y-3">
+                        <div class="flex justify-between text-[10px] font-bold text-slate-400 uppercase tracking-wider">
+                            <span>Producto</span>
+                            <span>Stock</span>
+                            <span>Estado</span>
+                        </div>
+                        <div class="h-px bg-slate-800/80"></div>
+                        <div
+                            class="flex justify-between items-center text-xs text-slate-300 hover:bg-slate-900/50 p-1.5 rounded-xl transition-colors">
+                            <span class="font-medium flex items-center gap-2">
+                                <span class="w-2 h-2 rounded-full bg-blue-400 shadow-sm shadow-blue-400"></span>
+                                Camiseta Premium M
+                            </span>
+                            <span class="font-mono bg-slate-800 px-2 py-0.5 rounded text-slate-300 text-[11px]">120
+                                u.</span>
+                            <span
+                                class="bg-emerald-500/20 text-emerald-300 font-bold px-2 py-0.5 rounded-full text-[10px] border border-emerald-500/30">Óptimo</span>
+                        </div>
+                        <div
+                            class="flex justify-between items-center text-xs text-slate-300 hover:bg-slate-900/50 p-1.5 rounded-xl transition-colors">
+                            <span class="font-medium flex items-center gap-2">
+                                <span class="w-2 h-2 rounded-full bg-amber-400 shadow-sm shadow-amber-400"></span> Jeans
+                                Slim Fit L
+                            </span>
+                            <span class="font-mono bg-slate-800 px-2 py-0.5 rounded text-slate-300 text-[11px]">12
+                                u.</span>
+                            <span
+                                class="bg-amber-500/20 text-amber-300 font-bold px-2 py-0.5 rounded-full text-[10px] border border-amber-500/30">Stock
+                                Bajo</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Franja de Integraciones -->
+    <section class="py-6 bg-slate-950/80 border-y border-slate-800/60 backdrop-blur-md">
+        <div
+            class="max-w-7xl mx-auto px-6 flex flex-wrap items-center justify-center md:justify-between gap-8 text-slate-500 text-xs font-bold uppercase tracking-wider">
+            <span class="text-slate-400 flex items-center gap-2"><i class="fa-solid fa-plug text-cyan-400"></i>
+                Compatible e Integrado con:</span>
+            <div class="flex items-center gap-8 text-lg text-slate-400 flex-wrap justify-center">
+                <span
+                    class="hover:text-green-400 transition-colors flex items-center gap-2 text-xs font-semibold cursor-pointer"><i
+                        class="fa-brands fa-whatsapp text-base"></i> WhatsApp</span>
+                <span
+                    class="hover:text-green-500 transition-colors flex items-center gap-2 text-xs font-semibold cursor-pointer"><i
+                        class="fa-solid fa-file-excel text-base"></i> Excel Import</span>
+                <span
+                    class="hover:text-cyan-400 transition-colors flex items-center gap-2 text-xs font-semibold cursor-pointer"><i
+                        class="fa-solid fa-credit-card text-base"></i> MercadoPago</span>
+                <span
+                    class="hover:text-blue-400 transition-colors flex items-center gap-2 text-xs font-semibold cursor-pointer"><i
+                        class="fa-solid fa-shield-halved text-base"></i> SSL Securitized</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Métricas -->
+    <section class="py-12 bg-slate-900/40 border-b border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+            <div class="p-4 rounded-2xl hover:bg-slate-800/30 transition-colors">
+                <p
+                    class="text-3xl sm:text-4xl font-black text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-400">
+                    99.9%</p>
+                <p class="text-xs font-bold uppercase tracking-wider text-slate-400 mt-2">Uptime Cloud Garantizado</p>
+            </div>
+            <div class="p-4 rounded-2xl hover:bg-slate-800/30 transition-colors">
+                <p
+                    class="text-3xl sm:text-4xl font-black text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-400">
+                    +50k</p>
+                <p class="text-xs font-bold uppercase tracking-wider text-slate-400 mt-2">Items Sincronizados</p>
+            </div>
+            <div class="p-4 rounded-2xl hover:bg-slate-800/30 transition-colors">
+                <p
+                    class="text-3xl sm:text-4xl font-black text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-400">
+                    45%</p>
+                <p class="text-xs font-bold uppercase tracking-wider text-slate-400 mt-2">Ahorro en Operaciones</p>
+            </div>
+            <div class="p-4 rounded-2xl hover:bg-slate-800/30 transition-colors">
+                <p
+                    class="text-3xl sm:text-4xl font-black text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-400">
+                    24/7</p>
+                <p class="text-xs font-bold uppercase tracking-wider text-slate-400 mt-2">Catálogo Web Activo</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Características -->
+    <section id="caracteristicas" class="py-24 relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center max-w-3xl mx-auto mb-20 space-y-4">
+                <h2 class="text-3xl sm:text-5xl font-black text-white tracking-tight">
+                    Diseñado para eliminar el caos operativo
+                </h2>
+                <p class="text-slate-400 text-base sm:text-lg">
+                    Centraliza las áreas neurálgicas de tu negocio con herramientas automatizadas de alto rendimiento.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div
+                    class="group p-8 rounded-3xl bg-slate-900/50 border border-slate-800/80 hover:border-cyan-500/50 transition-all duration-300 hover:-translate-y-2 glow-hover backdrop-blur-sm">
+                    <div
+                        class="w-14 h-14 bg-gradient-to-tr from-blue-600/20 to-cyan-500/20 text-cyan-400 rounded-2xl flex items-center justify-center mb-6 text-2xl group-hover:scale-110 group-hover:bg-gradient-to-tr group-hover:from-blue-600 group-hover:to-cyan-500 group-hover:text-white transition-all duration-300 shadow-md">
+                        <i class="fa-solid fa-warehouse"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3 group-hover:text-cyan-400 transition-colors">Control de
+                        Inventarios</h3>
+                    <p class="text-slate-400 leading-relaxed text-sm">
+                        Monitorea entradas, salidas y existencias con alertas automáticas de bajo stock e historial de
+                        movimientos.
+                    </p>
+                </div>
+
+                <div
+                    class="group p-8 rounded-3xl bg-slate-900/50 border border-slate-800/80 hover:border-cyan-500/50 transition-all duration-300 hover:-translate-y-2 glow-hover backdrop-blur-sm">
+                    <div
+                        class="w-14 h-14 bg-gradient-to-tr from-blue-600/20 to-cyan-500/20 text-cyan-400 rounded-2xl flex items-center justify-center mb-6 text-2xl group-hover:scale-110 group-hover:bg-gradient-to-tr group-hover:from-blue-600 group-hover:to-cyan-500 group-hover:text-white transition-all duration-300 shadow-md">
+                        <i class="fa-solid fa-truck-ramp-box"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3 group-hover:text-cyan-400 transition-colors">Gestión de
+                        Proveedores</h3>
+                    <p class="text-slate-400 leading-relaxed text-sm">
+                        Administra contactos, órdenes de compra y mantén trazabilidad exacta de costos y recepción de
+                        pedidos.
+                    </p>
+                </div>
+
+                <div
+                    class="group p-8 rounded-3xl bg-slate-900/50 border border-slate-800/80 hover:border-cyan-500/50 transition-all duration-300 hover:-translate-y-2 glow-hover backdrop-blur-sm">
+                    <div
+                        class="w-14 h-14 bg-gradient-to-tr from-blue-600/20 to-cyan-500/20 text-cyan-400 rounded-2xl flex items-center justify-center mb-6 text-2xl group-hover:scale-110 group-hover:bg-gradient-to-tr group-hover:from-blue-600 group-hover:to-cyan-500 group-hover:text-white transition-all duration-300 shadow-md">
+                        <i class="fa-solid fa-store"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3 group-hover:text-cyan-400 transition-colors">Catálogo
+                        Público</h3>
+                    <p class="text-slate-400 leading-relaxed text-sm">
+                        Tu inventario se publica en un catálogo web interactivo en tiempo real con carrito listo para
+                        recibir pedidos.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Comparativa (Excel vs INTSHOT) -->
+    <section id="comparativa" class="py-20 bg-slate-900/60 border-y border-slate-800">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center max-w-2xl mx-auto mb-16 space-y-3">
+                <span class="text-cyan-400 text-xs font-bold uppercase tracking-widest">Transformación Digital</span>
+                <h2 class="text-3xl sm:text-4xl font-black text-white">Excel Tradicional vs. INTSHOT</h2>
+                <p class="text-slate-400 text-sm">Compara la diferencia entre la gestión manual y la automatización
+                    inteligente.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                <div class="bg-red-950/20 border border-red-500/20 rounded-3xl p-8 space-y-4 backdrop-blur-sm">
+                    <div class="flex items-center gap-3 text-red-400 font-bold text-lg">
+                        <i class="fa-solid fa-circle-xmark text-xl"></i>
+                        Método Tradicional (Excel / Cuaderno)
+                    </div>
+                    <ul class="space-y-3 text-xs text-slate-400">
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-xmark text-red-400"></i> Desfases
+                            continuos de stock y sobreventas.</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-xmark text-red-400"></i> Pérdida de
+                            horas respondiendo "¿Tienes disponibilidad?"</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-xmark text-red-400"></i> Archivos
+                            desactualizados entre varios empleados.</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-xmark text-red-400"></i> Sin
+                            estadísticas en tiempo real.</li>
+                    </ul>
+                </div>
+
+                <div
+                    class="bg-emerald-950/20 border border-emerald-500/30 rounded-3xl p-8 space-y-4 shadow-xl shadow-emerald-500/5 backdrop-blur-sm">
+                    <div class="flex items-center gap-3 text-emerald-400 font-bold text-lg">
+                        <i class="fa-solid fa-circle-check text-xl"></i>
+                        Con INTSHOT ERP & Catálogo
+                    </div>
+                    <ul class="space-y-3 text-xs text-slate-300">
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400"></i> Stock
+                            100% automatizado sin margen de error.</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400"></i> Catálogo
+                            web visible 24/7 para tus clientes.</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400"></i>
+                            Sincronización multi-usuario en la Nube.</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400"></i> Reportes
+                            financieros e inventario al instante.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Catálogo Público Mockup Móvil -->
+    <section id="catalogo" class="py-24 border-b border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-12 gap-12 items-center">
+            <div class="lg:col-span-5 order-2 lg:order-1 flex justify-center">
+                <div
+                    class="w-full max-w-[300px] bg-slate-950 rounded-[3rem] p-3 shadow-2xl border-4 border-slate-700/80 shadow-cyan-500/10 animate-float-delayed">
+                    <div
+                        class="bg-slate-900 rounded-[2.3rem] overflow-hidden border border-slate-800 h-[500px] flex flex-col relative">
+                        <div class="bg-gradient-to-r from-blue-600 to-cyan-600 p-4 text-white text-center pt-7">
+                            <span class="text-[9px] uppercase font-bold tracking-widest opacity-80 block">Catálogo
+                                Online</span>
+                            <h4 class="text-sm font-black">Mi Tienda Digital</h4>
+                        </div>
+
+                        <div class="p-3 space-y-3 overflow-y-auto flex-1">
+                            <div class="bg-slate-800/80 rounded-xl p-2.5 border border-slate-700/50">
+                                <div
+                                    class="w-full h-28 bg-gradient-to-br from-slate-700 to-slate-800 rounded-lg mb-2 flex items-center justify-center text-slate-500">
+                                    <i class="fa-solid fa-shirt text-3xl text-cyan-400/80"></i>
+                                </div>
+                                <h5 class="text-xs font-bold text-white">Chaqueta Waterproof</h5>
+                                <p class="text-[10px] text-slate-400">Stock disponible: 8 u.</p>
+                                <div class="flex justify-between items-center mt-2">
+                                    <span class="text-cyan-400 font-black text-xs">$89.00</span>
+                                    <button
+                                        class="bg-gradient-to-r from-blue-600 to-cyan-500 text-white px-2.5 py-1 rounded-lg text-[10px] font-bold shadow-md hover:scale-105 transition-transform">
+                                        + Agregar
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="p-3 bg-slate-950/80 backdrop-blur-md border-t border-slate-800">
+                            <button
+                                class="w-full bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-black py-2 rounded-xl text-xs flex items-center justify-center gap-2 shadow-lg shadow-cyan-500/20 transition-colors">
+                                <i class="fa-solid fa-cart-shopping"></i> Ver Carrito (1)
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lg:col-span-7 space-y-6 order-1 lg:order-2">
+                <span class="text-cyan-400 text-xs font-bold uppercase tracking-widest">Sincronización
+                    Instantánea</span>
+                <h2 class="text-3xl sm:text-5xl font-black text-white tracking-tight leading-tight">
+                    Tu inventario real transformado en <span
+                        class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-400">ventas
+                        inmediatas</span>.
+                </h2>
+                <p class="text-slate-400 text-base leading-relaxed">
+                    Olvídate de la doble carga de datos. Cada vez que registras una entrada o venta en tu panel de
+                    control, tu catálogo público se actualiza en milisegundos.
+                </p>
+
+                <div class="grid sm:grid-cols-2 gap-4 pt-2">
+                    <div class="flex items-start space-x-3 bg-slate-900/60 p-3.5 rounded-2xl border border-slate-800">
+                        <i class="fa-solid fa-circle-check text-cyan-400 mt-1"></i>
+                        <p class="text-xs sm:text-sm font-medium text-slate-300">Backend sincronizado al instante</p>
+                    </div>
+                    <div class="flex items-start space-x-3 bg-slate-900/60 p-3.5 rounded-2xl border border-slate-800">
+                        <i class="fa-solid fa-circle-check text-cyan-400 mt-1"></i>
+                        <p class="text-xs sm:text-sm font-medium text-slate-300">Carrito optimizado para móviles</p>
+                    </div>
+                    <div class="flex items-start space-x-3 bg-slate-900/60 p-3.5 rounded-2xl border border-slate-800">
+                        <i class="fa-solid fa-circle-check text-cyan-400 mt-1"></i>
+                        <p class="text-xs sm:text-sm font-medium text-slate-300">Protección estricta contra sobreventas
+                        </p>
+                    </div>
+                    <div class="flex items-start space-x-3 bg-slate-900/60 p-3.5 rounded-2xl border border-slate-800">
+                        <i class="fa-solid fa-circle-check text-cyan-400 mt-1"></i>
+                        <p class="text-xs sm:text-sm font-medium text-slate-300">Links directos para compartir en
+                            WhatsApp</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CALCULADORA INTERACTIVA DE AHORRO -->
+    <section id="calculadora" class="py-20 bg-slate-900/40 border-b border-slate-800">
+        <div class="max-w-4xl mx-auto px-6 text-center space-y-8">
+            <div class="space-y-2">
+                <span class="text-cyan-400 text-xs font-bold uppercase tracking-widest">Calculadora ROI</span>
+                <h2 class="text-3xl font-black text-white">¿Cuánto tiempo ahorrarás al mes?</h2>
+                <p class="text-slate-400 text-sm">Ajusta la cantidad de productos que manejas actualmente.</p>
+            </div>
+
+            <div class="bg-slate-900/90 border border-slate-800 p-8 rounded-3xl space-y-6 shadow-2xl backdrop-blur-md">
+                <div class="space-y-3">
+                    <div class="flex justify-between items-center text-sm font-bold text-slate-300">
+                        <span>Productos en tu inventario:</span>
+                        <span id="product-count" class="text-cyan-400 font-mono text-xl">250 items</span>
+                    </div>
+                    <input type="range" id="product-slider" min="50" max="2000" step="50" value="250"
+                        oninput="calculateSavings()"
+                        class="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-cyan-400">
+                </div>
+
+                <div class="grid grid-cols-2 gap-4 pt-4 border-t border-slate-800">
+                    <div class="bg-slate-950/60 p-4 rounded-2xl border border-slate-800">
+                        <span class="text-xs text-slate-400 block mb-1">Horas desperdiciadas/mes</span>
+                        <span id="hours-lost" class="text-2xl font-black text-red-400">18 hrs</span>
+                    </div>
+                    <div class="bg-slate-950/60 p-4 rounded-2xl border border-cyan-500/30">
+                        <span class="text-xs text-cyan-400 block mb-1">Ahorro mensual con INTSHOT</span>
+                        <span id="money-saved" class="text-2xl font-black text-emerald-400">$360 USD</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonios -->
+    <section id="testimonios" class="py-24 relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center max-w-2xl mx-auto mb-16 space-y-3">
+                <h2 class="text-3xl sm:text-4xl font-black text-white">Lo que dicen nuestros clientes</h2>
+                <p class="text-slate-400 text-sm">Empresas que ya transformaron su gestión de inventario.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <div
+                    class="bg-slate-900/60 border border-slate-800 p-6 rounded-3xl relative hover:border-slate-700 transition backdrop-blur-sm">
+                    <div class="flex text-amber-400 text-xs mb-4 gap-1">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                            class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                            class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-slate-300 text-sm leading-relaxed mb-6">"INTSHOT nos redujo el tiempo de inventario
+                        de 3 días a solo un par de horas. El catálogo online sincronizado es una maravilla para nuestras
+                        ventas por WhatsApp."</p>
+                    <div class="flex items-center space-x-3">
+                        <div
+                            class="w-10 h-10 rounded-full bg-gradient-to-tr from-blue-500 to-cyan-400 flex items-center justify-center font-bold text-white text-sm">
+                            CM
+                        </div>
+                        <div>
+                            <h4 class="text-xs font-bold text-white">Carlos Mendoza</h4>
+                            <p class="text-[11px] text-slate-500">Director - Moda Urbana Co.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div
+                    class="bg-slate-900/60 border border-slate-800 p-6 rounded-3xl relative hover:border-slate-700 transition backdrop-blur-sm">
+                    <div class="flex text-amber-400 text-xs mb-4 gap-1">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                            class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                            class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-slate-300 text-sm leading-relaxed mb-6">"Las alertas de stock mínimo han evitado que
+                        nos quedemos sin nuestros productos estrella. ¡Herramienta totalmente recomendada!"</p>
+                    <div class="flex items-center space-x-3">
+                        <div
+                            class="w-10 h-10 rounded-full bg-gradient-to-tr from-purple-500 to-pink-500 flex items-center justify-center font-bold text-white text-sm">
+                            AR
+                        </div>
+                        <div>
+                            <h4 class="text-xs font-bold text-white">Andrea Ríos</h4>
+                            <p class="text-[11px] text-slate-500">Gerente de Operaciones - TecnoImport</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div
+                    class="bg-slate-900/60 border border-slate-800 p-6 rounded-3xl relative hover:border-slate-700 transition backdrop-blur-sm">
+                    <div class="flex text-amber-400 text-xs mb-4 gap-1">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                            class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                            class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-slate-300 text-sm leading-relaxed mb-6">"La interfaz es súper limpia e intuitiva. Mi
+                        equipo aprendió a usarla en menos de un día sin capacitaciones largas."</p>
+                    <div class="flex items-center space-x-3">
+                        <div
+                            class="w-10 h-10 rounded-full bg-gradient-to-tr from-emerald-500 to-teal-400 flex items-center justify-center font-bold text-white text-sm">
+                            SL
+                        </div>
+                        <div>
+                            <h4 class="text-xs font-bold text-white">Santiago López</h4>
+                            <p class="text-[11px] text-slate-500">Fundador - BiciStore Latam</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tabla de Precios con TOGGLE Interactivo -->
+    <section id="precios" class="py-24 bg-slate-900/30 border-t border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center max-w-2xl mx-auto mb-12 space-y-4">
+                <h2 class="text-3xl sm:text-4xl font-black text-white">Planes transparentes para tu negocio</h2>
+                <p class="text-slate-400 text-sm">Comienza gratis y escala a medida que aumenten tus ventas.</p>
+
+                <!-- Toggle Mensual / Anual -->
+                <div class="flex items-center justify-center gap-3 pt-4">
+                    <span id="label-monthly" class="text-xs font-bold text-white">Facturación Mensual</span>
+                    <button onclick="togglePricing()" id="pricing-toggle"
+                        class="w-12 h-6 bg-cyan-500 rounded-full p-1 transition duration-300 focus:outline-none flex items-center">
+                        <div id="toggle-circle"
+                            class="w-4 h-4 bg-slate-950 rounded-full shadow-md transform transition duration-300"></div>
+                    </button>
+                    <span id="label-yearly" class="text-xs font-bold text-slate-400 flex items-center gap-1.5">
+                        Facturación Anual
+                        <span
+                            class="bg-cyan-500/20 text-cyan-400 text-[10px] px-2 py-0.5 rounded-full border border-cyan-500/30 font-extrabold">-20%
+                            OFF</span>
+                    </span>
+                </div>
+            </div>
+
+            <!-- Tarjetas de Precios -->
+            <div class="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+                <!-- Plan Emprendedor -->
+                <div
+                    class="bg-slate-900/50 border border-slate-800 rounded-3xl p-8 space-y-6 hover:border-slate-700 transition backdrop-blur-sm">
+                    <div>
+                        <h3 class="text-lg font-bold text-white">Start</h3>
+                        <p class="text-xs text-slate-400 mt-1">Ideal para negocios que inician.</p>
+                    </div>
+                    <div>
+                        <span class="price-val text-4xl font-black text-white" data-monthly="0"
+                            data-yearly="0">$0</span>
+                        <span class="text-xs text-slate-400 font-medium">/mes</span>
+                    </div>
+                    <ul class="space-y-3 text-xs text-slate-300">
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-cyan-400"></i> Hasta 100
+                            productos</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-cyan-400"></i> Catálogo web
+                            básico</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-cyan-400"></i> 1 Usuario
+                            admin</li>
+                    </ul>
+                    <a href="#contacto"
+                        class="block w-full text-center bg-slate-800 hover:bg-slate-700 text-white font-bold py-3 rounded-xl text-xs transition">
+                        Crear Cuenta Gratis
+                    </a>
+                </div>
+
+                <!-- Plan Pro (Destacado) -->
+                <div
+                    class="bg-slate-900 border-2 border-cyan-500/80 rounded-3xl p-8 space-y-6 relative shadow-2xl shadow-cyan-500/10 scale-105 backdrop-blur-md">
+                    <div
+                        class="absolute -top-3 right-6 bg-gradient-to-r from-blue-600 to-cyan-500 text-white text-[10px] font-black uppercase tracking-wider px-3 py-1 rounded-full shadow-md">
+                        Más Popular
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold text-white">Pro Business</h3>
+                        <p class="text-xs text-slate-400 mt-1">Para marcas en plena expansión.</p>
+                    </div>
+                    <div>
+                        <span class="price-val text-4xl font-black text-cyan-400" data-monthly="29"
+                            data-yearly="23">$29</span>
+                        <span class="text-xs text-slate-400 font-medium">/mes</span>
+                    </div>
+                    <ul class="space-y-3 text-xs text-slate-200">
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-cyan-400"></i> Productos
+                            ilimitados</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-cyan-400"></i> Catálogo
+                            personalizado con dominio</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-cyan-400"></i> Integración
+                            directa a WhatsApp</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-cyan-400"></i> Hasta 5
+                            Usuarios</li>
+                    </ul>
+                    <a href="#contacto"
+                        class="block w-full text-center bg-gradient-to-r from-blue-600 to-cyan-500 hover:from-blue-500 hover:to-cyan-400 text-white font-bold py-3.5 rounded-xl text-xs transition shadow-lg shadow-cyan-500/20">
+                        Probar 14 Días Gratis
+                    </a>
+                </div>
+
+                <!-- Plan Enterprise -->
+                <div
+                    class="bg-slate-900/50 border border-slate-800 rounded-3xl p-8 space-y-6 hover:border-slate-700 transition backdrop-blur-sm">
+                    <div>
+                        <h3 class="text-lg font-bold text-white">Enterprise</h3>
+                        <p class="text-xs text-slate-400 mt-1">Para operaciones de alto volumen.</p>
+                    </div>
+                    <div>
+                        <span class="price-val text-4xl font-black text-white" data-monthly="79"
+                            data-yearly="63">$79</span>
+                        <span class="text-xs text-slate-400 font-medium">/mes</span>
+                    </div>
+                    <ul class="space-y-3 text-xs text-slate-300">
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-cyan-400"></i> Todo lo del
+                            Plan Pro</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-cyan-400"></i> Múltiples
+                            Sucursales/Bodegas</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-cyan-400"></i> API de
+                            Integración personalizada</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-cyan-400"></i> Soporte VIP
+                            24/7</li>
+                    </ul>
+                    <a href="#contacto"
+                        class="block w-full text-center bg-slate-800 hover:bg-slate-700 text-white font-bold py-3 rounded-xl text-xs transition">
+                        Contactar Ventas
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Preguntas Frecuentes (FAQ Interactivo) -->
+    <section id="faq" class="py-20 border-t border-slate-800">
+        <div class="max-w-4xl mx-auto px-6 space-y-12">
+            <div class="text-center space-y-2">
+                <span class="text-cyan-400 text-xs font-bold uppercase tracking-widest">Dudas Frecuentes</span>
+                <h2 class="text-3xl font-black text-white">Preguntas sobre INTSHOT</h2>
+            </div>
+
+            <div class="space-y-4">
+                <div class="bg-slate-900/60 border border-slate-800 rounded-2xl p-5 cursor-pointer hover:border-slate-700 transition"
+                    onclick="toggleFaq(this)">
+                    <div class="flex justify-between items-center font-bold text-sm text-white">
+                        <span>¿Necesito saber programar para configurar mi catálogo?</span>
+                        <i class="fa-solid fa-chevron-down text-cyan-400 transition-transform"></i>
+                    </div>
+                    <p class="text-xs text-slate-400 mt-3 hidden">Para nada. INTSHOT está listo para usar. Solo creas tu
+                        cuenta, agregas tus productos y tu catálogo online se genera automáticamente con un enlace
+                        único.</p>
+                </div>
+
+                <div class="bg-slate-900/60 border border-slate-800 rounded-2xl p-5 cursor-pointer hover:border-slate-700 transition"
+                    onclick="toggleFaq(this)">
+                    <div class="flex justify-between items-center font-bold text-sm text-white">
+                        <span>¿Puedo importar mis productos desde un archivo de Excel?</span>
+                        <i class="fa-solid fa-chevron-down text-cyan-400 transition-transform"></i>
+                    </div>
+                    <p class="text-xs text-slate-400 mt-3 hidden">Sí, contamos con un importador masivo mediante
+                        plantillas en Excel (.csv o .xlsx) que te permitirá cargar miles de ítems en cuestión de
+                        segundos.</p>
+                </div>
+
+                <div class="bg-slate-900/60 border border-slate-800 rounded-2xl p-5 cursor-pointer hover:border-slate-700 transition"
+                    onclick="toggleFaq(this)">
+                    <div class="flex justify-between items-center font-bold text-sm text-white">
+                        <span>¿Cómo reciben mis clientes los pedidos del catálogo?</span>
+                        <i class="fa-solid fa-chevron-down text-cyan-400 transition-transform"></i>
+                    </div>
+                    <p class="text-xs text-slate-400 mt-3 hidden">Tus clientes seleccionan sus productos en el catálogo
+                        público y al dar clic en finalizar, la orden formateada se envía directo a tu WhatsApp
+                        corporativo o backend.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action Final -->
+    <section id="contacto" class="py-20 relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-r from-blue-600/10 to-cyan-500/10 pointer-events-none"></div>
+        <div class="max-w-4xl mx-auto px-6 text-center space-y-6 relative z-10">
+            <h2 class="text-3xl sm:text-5xl font-black text-white">¿Listo para transformar tu inventario?</h2>
+            <p class="text-slate-400 text-sm sm:text-base max-w-xl mx-auto">Únete a cientos de empresas que
+                simplificaron su operación hoy mismo. Sin contratos forzosos.</p>
+            <div class="pt-4 flex justify-center">
+                <a href="#"
+                    class="bg-gradient-to-r from-blue-600 to-cyan-500 text-white px-8 py-4 rounded-2xl font-black text-sm shadow-xl shadow-cyan-500/20 hover:scale-105 transition duration-300">
+                    Comenzar Prueba Gratuita Ahora
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 border-t border-slate-800/80 py-10 text-xs text-slate-500">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <div class="flex items-center space-x-2">
+                <i class="fa-solid fa-boxes-stacked text-cyan-400 text-base"></i>
+                <span class="font-bold text-white">INTSHOT ERP</span>
+            </div>
+            <p>© 2026 INTSHOT Inc. Todos los derechos reservados.</p>
+            <div class="flex space-x-4">
+                <a href="#" class="hover:text-cyan-400 transition-colors">Privacidad</a>
+                <a href="#" class="hover:text-cyan-400 transition-colors">Términos</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- NOTIFICACIÓN SOCIAL PROOF (TOAST EMERGENCIAL FLOTANTE) -->
+    <div id="toast-notification"
+        class="fixed bottom-6 left-6 z-50 hidden sm:flex items-center gap-3 bg-slate-900/90 border border-slate-700/80 p-3 rounded-2xl shadow-2xl backdrop-blur-md animate-toast">
+        <div
+            class="w-8 h-8 rounded-full bg-gradient-to-tr from-cyan-500 to-blue-500 flex items-center justify-center text-slate-950 text-xs font-black">
+            <i class="fa-solid fa-bolt"></i>
+        </div>
+        <div class="text-xs">
+            <p id="toast-text" class="text-white font-bold">Luxe Store reservó luxestore.intshot.app</p>
+            <p class="text-[10px] text-slate-400">Hace 3 minutos</p>
+        </div>
+    </div>
+
+    <!-- SCRIPTS DE INTERACTIVIDAD -->
+    <script>
+        // Actualizar URL del Hero en tiempo real
+        function updateShopPreview() {
+            const input = document.getElementById('shop-input').value.trim();
+            const preview = document.getElementById('preview-url');
+            if (input === '') {
+                preview.textContent = 'tu-tienda.intshot.app';
+            } else {
+                const formatted = input.toLowerCase().replace(/[^a-z0-9-]/g, '-').replace(/-+/g, '-');
+                preview.textContent = formatted + '.intshot.app';
+            }
+        }
+
+        // Toggle Facturación Anual/Mensual
+        let isYearly = false;
+        function togglePricing() {
+            isYearly = !isYearly;
+            const circle = document.getElementById('toggle-circle');
+            const prices = document.querySelectorAll('.price-val');
+
+            if (isYearly) {
+                circle.classList.add('translate-x-6');
+                prices.forEach(p => {
+                    p.textContent = '$' + p.getAttribute('data-yearly');
+                });
+            } else {
+                circle.classList.remove('translate-x-6');
+                prices.forEach(p => {
+                    p.textContent = '$' + p.getAttribute('data-monthly');
+                });
+            }
+        }
+
+        // Calculadora ROI
+        function calculateSavings() {
+            const val = document.getElementById('product-slider').value;
+            document.getElementById('product-count').textContent = val + ' items';
+
+            // Cálculos ficticios proporcionales
+            const hours = Math.round(val * 0.07);
+            const savings = Math.round(hours * 20);
+
+            document.getElementById('hours-lost').textContent = hours + ' hrs';
+            document.getElementById('money-saved').textContent = '$' + savings + ' USD';
+        }
+
+        // Accordion FAQ
+        function toggleFaq(element) {
+            const p = element.querySelector('p');
+            const icon = element.querySelector('i');
+            p.classList.toggle('hidden');
+            icon.classList.toggle('rotate-180');
+        }
+
+        // Toast de Social Proof Dinámico
+        const toasts = [
+            "Luxe Store creó luxestore.intshot.app",
+            "BiciMarket activó Plan Pro Business",
+            "Zapatería Express importó 450 productos",
+            "Machado adquirió el Plan Enterprise",
+            "Andrea Ríos reservó tecnomarket.intshot.app",
+            "Jorman adquirió el plan Pro Business",
+        ];
+        let toastIdx = 0;
+
+        setInterval(() => {
+            const toastEl = document.getElementById('toast-notification');
+            const toastText = document.getElementById('toast-text');
+
+            toastText.textContent = toasts[toastIdx];
+            toastEl.classList.remove('hidden');
+
+            setTimeout(() => {
+                toastEl.classList.add('hidden');
+            }, 4000);
+
+            toastIdx = (toastIdx + 1) % toasts.length;
+        }, 10000);
+    </script>
+</body>
+
+</html>
